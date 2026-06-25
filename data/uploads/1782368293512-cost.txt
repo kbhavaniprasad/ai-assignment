@@ -1,0 +1,7 @@
+cost estimation  : 
+    gptmodel
+    ---> GPT 5 Mini = 0.012/min(default tier)
+    Buy a number 
+    ----> To buy a standard number = 2$/month(it is rent for number)
+    ----> for making phone calls each of duration 2 min and 300calls/month = each min it charges (0.013) * 600 = 8$
+    ----> Total Cost : call charge + rental fee => 8$ + 2$ = 10$

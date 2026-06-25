@@ -1,0 +1,115 @@
+{
+  "users": [
+    {
+      "id": "alice",
+      "name": "Alice Johnson",
+      "email": "alice@ajaia.dev"
+    },
+    {
+      "id": "bob",
+      "name": "Bob Singh",
+      "email": "bob@ajaia.dev"
+    },
+    {
+      "id": "carol",
+      "name": "Carol Chen",
+      "email": "carol@ajaia.dev"
+    }
+  ],
+  "documents": [
+    {
+      "id": "sample-launch-brief",
+      "ownerId": "alice",
+      "title": "Launch Brief",
+      "content": "<h1>Launch Brief</h1><p>Start with a crisp summary, then capture decisions, risks, and next steps.</p><ul><li>Audience: Product and Engineering</li><li>Status: Draft</li></ul>",
+      "attachments": [],
+      "createdAt": "2026-06-25T05:00:00.000Z",
+      "updatedAt": "2026-06-25T05:18:20.863Z"
+    },
+    {
+      "id": "6764c22d-edbd-4bc8-9843-4f8aa0e566ab",
+      "ownerId": "alice",
+      "title": "sample",
+      "content": "<p>Updated</p>",
+      "attachments": [
+        {
+          "id": "982ce2a3-9a96-41d4-8223-99d8386523a4",
+          "originalName": "sample.txt",
+          "storedName": "1782365191386-sample.txt",
+          "uploadedAt": "2026-06-25T05:26:31.385Z"
+        }
+      ],
+      "createdAt": "2026-06-25T05:26:31.385Z",
+      "updatedAt": "2026-06-25T05:26:31.442Z"
+    },
+    {
+      "id": "1a38a6eb-04ec-46a9-8216-910713145c48",
+      "ownerId": "alice",
+      "title": "new",
+      "content": "<h2><b style=\"background-color: initial; font-size: 1.05rem;\"><i><u>Hey this is Prasad! Good morning to everyone.</u></i></b></h2>",
+      "attachments": [
+        {
+          "id": "5f92e439-226c-4779-a957-a951f72201e9",
+          "originalName": "new.txt",
+          "storedName": "1782365324077-new.txt",
+          "uploadedAt": "2026-06-25T05:28:44.075Z"
+        }
+      ],
+      "createdAt": "2026-06-25T05:28:44.075Z",
+      "updatedAt": "2026-06-25T05:30:07.890Z"
+    },
+    {
+      "id": "a13c6383-ee55-482d-bbee-43cee6b466e5",
+      "ownerId": "carol",
+      "title": "cost",
+      "content": "<p>cost estimation  : <br>    gptmodel<br>    ---&gt; GPT 5 Mini = 0.012/min(default tier)<br>    Buy a number <br>    ----&gt; To buy a standard number = 2$/month(it is rent for number)<br>    ----&gt; for making phone calls each of duration 2 min and 300calls/month = each min it charges (0.013) * 600 = 8$<br>    ----&gt; Total Cost : call charge + rental fee =&gt; 8$ + 2$ = 10$</p>",
+      "attachments": [
+        {
+          "id": "758426f7-0ecf-4c14-a7f4-e17a706ba8dd",
+          "originalName": "cost.txt",
+          "storedName": "1782368293512-cost.txt",
+          "uploadedAt": "2026-06-25T06:18:13.512Z"
+        }
+      ],
+      "createdAt": "2026-06-25T06:18:13.512Z",
+      "updatedAt": "2026-06-25T06:18:18.390Z"
+    }
+  ],
+  "shares": [
+    {
+      "id": "sample-share-1",
+      "documentId": "sample-launch-brief",
+      "ownerId": "alice",
+      "userId": "bob",
+      "createdAt": "2026-06-25T05:01:00.000Z"
+    },
+    {
+      "id": "a925615d-d258-4eeb-bb2a-b01cacc00825",
+      "documentId": "sample-launch-brief",
+      "ownerId": "alice",
+      "userId": "carol",
+      "createdAt": "2026-06-25T05:22:31.872Z"
+    },
+    {
+      "id": "099f537c-cc8b-4cea-a1f8-ddd72b67e3b8",
+      "documentId": "6764c22d-edbd-4bc8-9843-4f8aa0e566ab",
+      "ownerId": "alice",
+      "userId": "bob",
+      "createdAt": "2026-06-25T05:26:31.451Z"
+    },
+    {
+      "id": "817c7ca3-0849-4bff-847b-0d83ba108894",
+      "documentId": "1a38a6eb-04ec-46a9-8216-910713145c48",
+      "ownerId": "alice",
+      "userId": "carol",
+      "createdAt": "2026-06-25T05:30:18.466Z"
+    },
+    {
+      "id": "f7d1ce15-3e5e-4525-8904-718d58493585",
+      "documentId": "a13c6383-ee55-482d-bbee-43cee6b466e5",
+      "ownerId": "carol",
+      "userId": "bob",
+      "createdAt": "2026-06-25T06:18:37.683Z"
+    }
+  ]
+}

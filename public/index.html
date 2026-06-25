@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ajaia Docs Lite — a lightweight collaborative document editor with upload, sharing, and persistent drafts." />
+    <title>Ajaia Docs Lite</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+
+    <!-- Mobile sidebar backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <div class="app-shell">
+
+      <!-- ========== SIDEBAR ========== -->
+      <aside class="sidebar" id="sidebar" aria-label="Navigation sidebar">
+        <div class="sidebar-inner">
+
+          <!-- Brand -->
+          <div class="brand-block">
+            <p class="brand-eyebrow">Ajaia Assignment</p>
+            <h1 class="brand-title">Ajaia Docs Lite</h1>
+            <p class="brand-tagline">A focused collaborative editor — upload, share, and draft with persistence.</p>
+          </div>
+
+          <!-- User switcher -->
+          <div class="user-section">
+            <p class="section-label">Acting as</p>
+            <div class="user-select-wrap">
+              <select id="userSelect" class="user-select" aria-label="Switch active user"></select>
+            </div>
+            <p class="hint-text" style="margin-top:6px;">Seeded users make the sharing flow easy to demo.</p>
+          </div>
+
+          <!-- Actions -->
+          <div class="action-section">
+            <button id="newDocButton" class="btn btn-primary" aria-label="Create a new document">
+              <span>＋</span> New document
+            </button>
+
+            <!-- File import -->
+            <form id="importForm" class="import-form" novalidate>
+              <div class="file-drop-area" id="fileDropArea" role="button" tabindex="0"
+                   aria-label="Upload file as new document">
+                <input
+                  id="fileInput"
+                  name="file"
+                  type="file"
+                  accept=".txt,.md,.html"
+                  aria-label="Choose file to import"
+                />
+                <span class="file-drop-icon">📄</span>
+                <p class="file-drop-text">
+                  <strong>Drop a file</strong> or click to browse
+                </p>
+              </div>
+              <p class="file-selected-name" id="fileSelectedName"></p>
+              <button type="submit" class="btn btn-secondary" id="importButton">
+                <span>⬆</span> Import as document
+              </button>
+              <p class="hint-text">Supported: <code>.txt</code> · <code>.md</code> · <code>.html</code></p>
+            </form>
+          </div>
+
+          <!-- Document list -->
+          <div class="docs-section">
+            <div class="docs-section-header">
+              <p class="section-label" style="margin-bottom:0;">Documents</p>
+              <span id="docCount" class="docs-count-pill" aria-live="polite">0</span>
+            </div>
+
+            <div class="legend-strip">
+              <span class="legend-item">
+                <span class="legend-dot owner"></span> Owned by you
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot shared"></span> Shared with you
+              </span>
+            </div>
+
+            <div class="doc-list-scroll">
+              <div id="documentList" aria-label="Document list" role="list"></div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- ========== MAIN AREA ========== -->
+      <main class="main-area" aria-label="Document editor">
+
+        <!-- Top bar -->
+        <header class="topbar" role="banner">
+          <div class="topbar-left">
+
+            <!-- Mobile hamburger -->
+            <button class="mobile-sidebar-toggle" id="mobileSidebarToggle"
+                    aria-label="Open sidebar" aria-expanded="false" aria-controls="sidebar">
+              <span class="toggle-bar"></span>
+              <span class="toggle-bar"></span>
+              <span class="toggle-bar"></span>
+            </button>
+
+            <div class="topbar-doc-info">
+              <input
+                id="titleInput"
+                class="title-input"
+                type="text"
+                placeholder="Untitled document"
+                aria-label="Document title"
+                disabled
+              />
+              <div class="topbar-meta">
+                <span id="accessBadge" class="access-badge empty" aria-live="polite">No document selected</span>
+                <span id="saveStatus" class="save-status" aria-live="polite" aria-atomic="true">Choose or create a document.</span>
+                <span id="wordCount" class="word-count" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Share controls -->
+          <div class="topbar-share" aria-label="Share document">
+            <div class="share-group">
+              <select id="shareSelect" class="share-select" aria-label="Select user to share with"></select>
+              <button id="shareButton" class="btn btn-secondary" aria-label="Grant access to selected user">Share</button>
+            </div>
+            <div id="sharedWithList" class="shared-chips" aria-label="Shared with" aria-live="polite"></div>
+          </div>
+        </header>
+
+        <!-- Editor wrapper -->
+        <div class="editor-wrapper">
+
+          <!-- Rich-text toolbar -->
+          <div class="editor-toolbar" id="toolbar" role="toolbar" aria-label="Text formatting toolbar">
+
+            <!-- Format select -->
+            <select class="toolbar-select" id="formatSelect" title="Block format" aria-label="Paragraph format">
+              <option value="">Paragraph</option>
+              <option value="h1">Heading 1</option>
+              <option value="h2">Heading 2</option>
+              <option value="h3">Heading 3</option>
+              <option value="pre">Code block</option>
+            </select>
+
+            <div class="toolbar-divider" role="separator"></div>
+
+            <!-- Inline styles -->
+            <div class="toolbar-group" role="group" aria-label="Text style">
+              <button class="toolbar-btn" data-command="bold" title="Bold (Ctrl+B)" aria-pressed="false">B</button>
+              <button class="toolbar-btn" data-command="italic" title="Italic (Ctrl+I)" aria-pressed="false">I</button>
+              <button class="toolbar-btn" data-command="underline" title="Underline (Ctrl+U)" aria-pressed="false">U</button>
+              <button class="toolbar-btn" data-command="strikeThrough" title="Strikethrough" aria-pressed="false"><s>S</s></button>
+            </div>
+
+            <div class="toolbar-divider" role="separator"></div>
+
+            <!-- Lists -->
+            <div class="toolbar-group" role="group" aria-label="Lists">
+              <button class="toolbar-btn" data-command="insertUnorderedList" title="Bullet list" aria-pressed="false">
+                ☰
+              </button>
+              <button class="toolbar-btn" data-command="insertOrderedList" title="Numbered list" aria-pressed="false">
+                №
+              </button>
+            </div>
+
+            <div class="toolbar-divider" role="separator"></div>
+
+            <!-- Alignment -->
+            <div class="toolbar-group" role="group" aria-label="Alignment">
+              <button class="toolbar-btn" data-command="justifyLeft" title="Align left">⬛</button>
+              <button class="toolbar-btn" data-command="justifyCenter" title="Align center">☰</button>
+              <button class="toolbar-btn" data-command="justifyRight" title="Align right">⬛</button>
+            </div>
+
+            <div class="toolbar-divider" role="separator"></div>
+
+            <!-- Undo / Redo -->
+            <div class="toolbar-group" role="group" aria-label="History">
+              <button class="toolbar-btn" data-command="undo" title="Undo (Ctrl+Z)">↩</button>
+              <button class="toolbar-btn" data-command="redo" title="Redo (Ctrl+Y)">↪</button>
+            </div>
+
+          </div>
+
+          <!-- Disabled overlay -->
+          <div class="editor-disabled-overlay" id="editorOverlay" aria-hidden="true">
+            <div class="editor-disabled-msg">
+              <div class="editor-disabled-icon">📝</div>
+              <p class="editor-disabled-text">No document open</p>
+              <p class="editor-disabled-sub">Create a new document or select one from the sidebar.</p>
+            </div>
+          </div>
+
+          <!-- Scrollable editor canvas -->
+          <div class="editor-scroll">
+            <div class="editor-page">
+              <div
+                id="editor"
+                class="editor"
+                contenteditable="false"
+                spellcheck="true"
+                role="textbox"
+                aria-multiline="true"
+                aria-label="Document content"
+                aria-placeholder="Start writing your document here…"
+              ></div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer" aria-live="assertive" aria-atomic="false"></div>
+
+    <!-- Delete confirm modal -->
+    <div class="modal-backdrop hidden" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="modal">
+        <h2 class="modal-title" id="deleteModalTitle">Delete document?</h2>
+        <p class="modal-body" id="deleteModalBody">
+          This action is permanent and cannot be undone.
+        </p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="deleteCancelBtn">Cancel</button>
+          <button class="btn btn-danger" id="deleteConfirmBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Document item template -->
+    <template id="documentItemTemplate">
+      <div class="doc-item" role="listitem">
+        <div class="doc-color-bar" aria-hidden="true"></div>
+        <button class="doc-item-body" type="button">
+          <span class="doc-item-title"></span>
+          <span class="doc-item-meta"></span>
+        </button>
+        <div class="doc-item-actions">
+          <button class="doc-delete-btn" type="button" title="Delete document" aria-label="Delete document">🗑</button>
+        </div>
+      </div>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

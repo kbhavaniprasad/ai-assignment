@@ -1,0 +1,11 @@
+{
+  "name": "ajaia-docs-lite",
+  "version": "1.0.0",
+  "description": "Lightweight collaborative document editor assignment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
